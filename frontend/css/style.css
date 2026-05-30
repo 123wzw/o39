@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body, #cesiumContainer {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+#cesiumContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.toolbar {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 320px;
+    max-height: 95vh;
+    background: rgba(40, 44, 52, 0.95);
+    border-radius: 8px;
+    padding: 15px;
+    color: white;
+    z-index: 1000;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.toolbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.toolbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.toolbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+.toolbar h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #4fc3f7;
+    border-bottom: 2px solid #4fc3f7;
+    padding-bottom: 10px;
+}
+
+.toolbar-section {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.toolbar-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.toolbar-section h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #81c784;
+}
+
+.toolbar-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.toolbar-section input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.toolbar-section input[type="text"],
+.toolbar-section input[type="number"],
+.toolbar-section select,
+.toolbar-section input[type="file"] {
+    width: 100%;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 12px;
+}
+
+.toolbar-section input[type="file"] {
+    padding: 4px;
+    font-size: 11px;
+}
+
+.toolbar-section input:focus,
+.toolbar-section select:focus {
+    outline: none;
+    border-color: #4fc3f7;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.toolbar-section button {
+    width: 100%;
+    padding: 8px 15px;
+    margin-bottom: 8px;
+    border: none;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #4fc3f7, #0288d1);
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.toolbar-section button:hover {
+    background: linear-gradient(135deg, #81d4fa, #03a9f4);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(79, 195, 247, 0.4);
+}
+
+.toolbar-section button:active {
+    transform: translateY(0);
+}
+
+.info-panel {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.info-panel h3 {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #ffb74d;
+}
+
+#infoContent {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #e0e0e0;
+}
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    color: white;
+    font-size: 16px;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid #4fc3f7;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#simulationResult {
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.6;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.cesium-viewer-bottom {
+    display: none;
+}
+
+.cesium-viewer-toolbar {
+    right: 10px;
+    top: 10px;
+}

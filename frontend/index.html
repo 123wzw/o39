@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>城市地下管网3D可视化系统</title>
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.110/Build/Cesium/Cesium.js"></script>
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.110/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="cesiumContainer"></div>
+
+    <div class="toolbar">
+        <h2>城市地下管网3D可视化系统</h2>
+
+        <div class="toolbar-section">
+            <h3>图层控制</h3>
+            <label><input type="checkbox" id="layerWater" checked> 供水管网</label>
+            <label><input type="checkbox" id="layerSewer" checked> 污水管网</label>
+            <label><input type="checkbox" id="layerGas" checked> 燃气管网</label>
+            <label><input type="checkbox" id="layerElectric" checked> 电力管网</label>
+            <label><input type="checkbox" id="layerFault" checked> 故障点</label>
+            <label><input type="checkbox" id="layerBim" checked> BIM模型</label>
+        </div>
+
+        <div class="toolbar-section">
+            <h3>故障查询</h3>
+            <label>经度: <input type="text" id="queryLon" value="116.390"></label>
+            <label>纬度: <input type="text" id="queryLat" value="39.900"></label>
+            <label>搜索半径(m): <input type="text" id="queryRadius" value="500"></label>
+            <label>故障类型:
+                <select id="faultType">
+                    <option value="">全部</option>
+                    <option value="LEAK">泄漏</option>
+                    <option value="BLOCKAGE">堵塞</option>
+                    <option value="BREAK">破裂</option>
+                </select>
+            </label>
+            <button id="btnQuery">查询故障点</button>
+            <button id="btnClear">清除查询</button>
+        </div>
+
+        <div class="toolbar-section">
+            <h3>流体仿真</h3>
+            <label>选择管道: <input type="text" id="simPipeId" placeholder="输入管道ID"></label>
+            <label>入口压力(Pa): <input type="text" id="inletPressure" value="300000"></label>
+            <label>出口压力(Pa): <input type="text" id="outletPressure" value="200000"></label>
+            <button id="btnSimulate">开始仿真</button>
+            <div id="simulationResult"></div>
+        </div>
+
+        <div class="toolbar-section">
+            <h3>BIM模型</h3>
+            <input type="file" id="bimFileInput" accept=".glb,.gltf,.ifc">
+            <label>模型名称: <input type="text" id="bimModelName" placeholder="模型名称"></label>
+            <label>经度: <input type="text" id="bimLon" value="116.390"></label>
+            <label>纬度: <input type="text" id="bimLat" value="39.900"></label>
+            <label>高度: <input type="text" id="bimHeight" value="0"></label>
+            <button id="btnUploadBim">上传BIM模型</button>
+            <button id="btnLoadBim">加载BIM模型</button>
+        </div>
+
+        <div class="toolbar-section">
+            <h3>漫游模式</h3>
+            <button id="btnRoam">开始第一人称漫游</button>
+            <button id="btnRoamPath">沿管道漫游</button>
+            <button id="btnStopRoam">停止漫游</button>
+        </div>
+
+        <div id="infoPanel" class="info-panel">
+            <h3>选择信息</h3>
+            <div id="infoContent">点击地图查看详细信息</div>
+        </div>
+
+        <div class="toolbar-section">
+            <h3>数据加载</h3>
+            <label><input type="checkbox" id="useOptimizedRendering" checked> 启用优化渲染(3DTiles)</label>
+            <button id="btnLoadPipes">加载管网数据</button>
+            <button id="btnLoadDemo">加载演示数据</button>
+            <button id="btnGenerateTileset">生成3DTiles</button>
+        </div>
+
+        <div class="toolbar-section">
+            <h3>性能监控</h3>
+            <div id="performanceStats">
+                <div>FPS: <span id="statFps">-</span></div>
+                <div>LOD级别: <span id="statLod">-</span></div>
+                <div>渲染管线: <span id="statPipes">-</span> / <span id="statTotalPipes">-</span></div>
+                <div>相机高度: <span id="statHeight">-</span> m</div>
+                <div>帧时间: <span id="statFrameTime">-</span> ms</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div>正在加载3D场景...</div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/pipeRenderer.js"></script>
+    <script src="js/bimManager.js"></script>
+    <script src="js/roaming.js"></script>
+    <script src="js/tilesetManager.js"></script>
+    <script src="js/optimizedTileset.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
